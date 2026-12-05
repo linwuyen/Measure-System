@@ -1,5 +1,19 @@
 // 首頁：學習路線與專案一句話介紹。
-import { link, head, waveSvg, chapters } from '../lib/ui.js?v=94b4922148';
+import { tracks } from '../lib/chapters.js?v=0bcae63a8c';
+import { link, head, waveSvg, chapters } from '../lib/ui.js?v=0bcae63a8c';
+
+const byId = (id) => chapters.find((c) => c.id === id);
+
+function trackCard(track) {
+  const steps = track.steps.map(byId);
+  const minutes = steps.reduce((sum, c) => sum + (Number(/\d+/.exec(c.time ?? '')?.[0]) || 0), 0);
+  return `<section class="track-card track-${track.id}">
+<div class="card-top"><span class="track-badge">${track.badge}</span>${minutes ? `<span>閱讀約 ${minutes} 分鐘${track.timeNote ?? ''}</span>` : ''}</div>
+<h3>${track.title}</h3>
+<p>${track.desc}</p>
+<ol class="track-steps">${steps.map((c) => `<li><a href="#${c.id}"><span class="card-no">${c.n}</span>${c.title}</a></li>`).join('')}</ol>
+<a class="inline-link" href="#${steps[0].id}">從「${steps[0].title}」開始 →</a></section>`;
+}
 
 export function render(){return `
 <section class="hero">
@@ -7,7 +21,7 @@ export function render(){return `
 <div class="eyebrow">A PRACTICAL GUIDE TO MEASUREMENT</div>
 <h1>從看不懂，<br>到<span style="color:#3d806c">知道怎麼驗證。</span></h1>
 <p>一套量測系統，就是把電路裡的訊號，<br>一步步變成可信的數字。從第一筆資料開始，<br>一起讀懂 ASR5K 的電壓、電流與功率。</p>
-<div class="hero-actions"><a class="button" href="#start">開始第一章 <span>→</span></a><a class="inline-link" href="#signal">先看系統全貌 <span>↗</span></a></div>
+<div class="hero-actions"><a class="button" href="#signal">從概念線開始 <span>→</span></a><a class="inline-link" href="#start">直接動手：第一章 <span>↗</span></a></div>
 <div class="hero-meta"><span>零基礎也能跟上</span><span>6 個實作導向章節</span><span>繁體中文</span></div></div>
 <div class="scope-art">
 <div class="scope-head"><span class="scope-label">SIGNAL → INSIGHT</span><span>01 / WAVEFORM</span></div>${waveSvg(35,true)}<div class="scope-legend"><span><i class="legend-line"></i>電壓 v(t)</span><span><i class="legend-line orange"></i>電流 i(t)</span><span>時間 →</span></div>
@@ -19,8 +33,12 @@ export function render(){return `
 <div class="status-banner"><span class="status-symbol">i</span>
 <div><strong>先知道我們站在哪裡。</strong> Measure-System 收錄這份教學網站；內容根據 ASR5K 交接資料編寫。現有程式、設計提案與待驗證項目會分開標示。<a href="#sources">查看來源</a></div></div>
 <div class="section-heading">
-<h2>你的學習路線</h2>
-<p>按順序走，每次只弄懂一件事。</p></div>
+<h2>選一條學習路線</h2>
+<p>先建立直覺，再動手驗證。每次只弄懂一件事。</p></div>
+<div class="track-grid">${tracks.map(trackCard).join('')}</div>
+<div class="section-heading">
+<h2>全部章節</h2>
+<p>也可以依編號從第一章讀到第六章。</p></div>
 <div class="learning-grid">${chapters.slice(1,7).map(x=>`<a href="#${x.id}" class="lesson-card">
 <div class="card-top"><span class="card-no">${x.n}</span><span>${x.time}</span></div>
 <h3>${x.title}</h3>

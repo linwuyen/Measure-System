@@ -1,8 +1,8 @@
 // 第五章：驗證層次、測試命令與故障排查。
-import { base, ref, code, head, tag, bottom } from '../lib/ui.js?v=94b4922148';
+import { base, ref, code, head, tag, bottom } from '../lib/ui.js?v=0bcae63a8c';
 
 const diagnostics={
- environment:{title:'先排除工具與路徑問題',body:'先依第一章檢查測試與 C 原始碼路徑。這支 core 測試依 CC → gcc → clang → cc 搜尋，需要支援 GCC 風格 C99 旗標的編譯器；只有 Python 或 CCS 還不夠。CalledProcessError 是子程式失敗的摘要，往上找第一個編譯錯誤或斷言訊息，保存完整命令與輸出。',evidence:'環境版本、工作目錄、原始錯誤、exit code。'},
+ environment:{title:'先排除工具與路徑問題',body:'先依 <a href="#setup">附錄：準備工具</a> 檢查測試與 C 原始碼路徑。這支 core 測試依 CC → gcc → clang → cc 搜尋，需要支援 GCC 風格 C99 旗標的編譯器；只有 Python 或 CCS 還不夠。CalledProcessError 是子程式失敗的摘要，往上找第一個編譯錯誤或斷言訊息，保存完整命令與輸出。',evidence:'環境版本、工作目錄、原始錯誤、exit code。'},
  math:{title:'固定輸入，先比單一公式',body:'找出失敗的測試名稱與輸入。用獨立手算值比較單位、符號、N 和 V/I 時間對齊。確認測試編譯的是正式 production C，而不是另一份 Python 重寫算法。',evidence:'測試案例、輸入資料、預期／實際差異、實際編譯來源。'},
  units:{title:'查係數與有效性，不只看欄位名稱',body:'在基準版本，gain=1、offset=0 且 unqualified 的值仍是 count 域。確認 applied range、ADC span、校正 generation 與參考量測後，才判定 V/A/W。不要只靠讓畫面歸零來修正波形。',evidence:'係數來源、validity/reason、對應檔位與模型身份。'},
  timing:{title:'將速度問題和數學問題分開',body:'檢查 DMA 連續性、pending high-water、最長 service gap，以及結算／cache 時是否仍能收新資料。100 kHz 是設定；平均速度夠也可能因一次長停頓而遺失資料。',evidence:'目標板上的 slice 成本、最大服務間隔、通訊負載與丟樣紀錄。'},
