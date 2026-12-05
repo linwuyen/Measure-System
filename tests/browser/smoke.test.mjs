@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 
 const docs = fileURLToPath(new URL('../../docs/', import.meta.url));
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
-const pages = ['overview', 'start', 'signal', 'calibration', 'power', 'verify', 'roadmap', 'setup', 'sources'];
+const pages = ['overview', 'start', 'signal', 'calibration', 'power', 'verify', 'roadmap', 'formulas', 'setup', 'sources'];
 
 let server, browser, baseUrl;
 
@@ -246,5 +246,29 @@ test('ch5 evidence and ch6 stages respond to clicks', async () => {
   await page.locator('[data-ms="D"]').click();
   assert.match(await page.locator('[data-ms-detail]').innerText(), /排程/);
   assert.equal(await page.locator('[data-ms="B"].before').count(), 1);
+  await page.context().close();
+});
+
+test('tapping a term opens its glossary entry and Escape closes it', async () => {
+  const page = await open('#calibration');
+  const term = page.locator('main button.term[data-term="ADC"]').first();
+  await term.click();
+  assert.equal(await term.getAttribute('aria-expanded'), 'true');
+  assert.match(await page.locator('#term-pop').innerText(), /類比轉數位/);
+  await page.keyboard.press('Escape');
+  assert.ok(await page.locator('#term-pop').isHidden());
+  await term.click();
+  await page.locator('main h1').click();
+  assert.ok(await page.locator('#term-pop').isHidden(), 'clicking elsewhere closes it');
+  await page.goto(`${baseUrl}#sources`);
+  assert.equal(await page.locator('main button.term').count(), 0, 'glossary page itself is not marked');
+  await page.context().close();
+});
+
+test('formula page lists every group and links back to chapters', async () => {
+  const page = await open('#formulas');
+  assert.ok(await page.locator('.formula-card').count() >= 15);
+  assert.equal(await page.locator('[data-print]').count(), 1);
+  assert.match(await page.locator('main').innerText(), /3\.61 V（不是 3 V）/);
   await page.context().close();
 });

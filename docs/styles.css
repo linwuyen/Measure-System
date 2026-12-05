@@ -167,3 +167,16 @@ button.term:focus-visible{outline:2px solid #8fc0a5;outline-offset:2px;border-ra
 .term-pop p{margin:0 0 8px}
 .term-pop a{color:#bfe3cd;text-decoration:underline;text-underline-offset:3px;font-size:12px}
 @media print{button.term{border:0}.term-pop{display:none}}
+/* 公式速查 */
+.formula-actions{margin-top:-6px}
+.formula-group{margin-top:8px}
+.formula-group .section-heading{align-items:baseline}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.formula-card{border:1px solid var(--line);background:#fffefa;border-radius:7px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;break-inside:avoid}
+.formula-card small{font:600 11px var(--mono);color:#74906c;letter-spacing:.03em}
+.formula-card .math{font:600 15px/1.7 var(--sans);letter-spacing:.01em;color:var(--ink);background:#f3f6ef;border-radius:4px;padding:8px 10px;overflow-x:auto}
+.formula-card p{font-size:12px;line-height:1.75;color:var(--text);margin:0}
+.formula-card .formula-ex{color:#4a5f4e;margin-top:auto;padding-top:4px;border-top:1px dashed #e1e6dd}
+.formula-card .formula-ex b{display:inline-block;font-size:10px;color:#fff;background:#6f9a82;border-radius:3px;padding:0 5px;margin-right:7px}
+.formula-checks{padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.8}
+@media print{.formula-actions,.formula-group .inline-link{display:none}.formula-grid{grid-template-columns:1fr 1fr}.formula-card{border-color:#ccc}.formula-card .math{background:none;padding:0}}

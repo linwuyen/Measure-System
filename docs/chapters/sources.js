@@ -1,6 +1,6 @@
 // 參考：名詞表、來源與適用範圍。
-import { base, old, link, ref, head, tag } from '../lib/ui.js?v=8acf5f05df';
-import { glossary } from '../lib/glossary.js?v=8acf5f05df';
+import { base, old, link, ref, head, tag } from '../lib/ui.js?v=da6e48fa80';
+import { glossary } from '../lib/glossary.js?v=da6e48fa80';
 
 export function render(){return head('REFERENCE','遇到陌生詞，回來這裡。','這份網站把交接內容翻譯成學習路線，並保留來源與不確定性。當你想繼續讀程式，可以從下方的固定版本連結開始。')+`
 <label for="glossary-search" class="tiny">搜尋名詞、縮寫或中文解釋</label><input id="glossary-search" class="glossary-search" type="search" placeholder="試試 ADC、校正、RMS、generation…" autocomplete="off">

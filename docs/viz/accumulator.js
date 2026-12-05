@@ -1,7 +1,7 @@
 // 第一章圖解：8 筆配對樣本逐筆送入累加器，送完再結算。
 // 沿用第一章 DC 測試的係數：電壓 0.5 V/count、電流 0.25 A/count、offset 0。
-import { windowMetrics } from '../math.js?v=8acf5f05df';
-import { fmt, play, stopWhenDetached } from '../lib/viz.js?v=8acf5f05df';
+import { windowMetrics } from '../math.js?v=da6e48fa80';
+import { fmt, play, stopWhenDetached } from '../lib/viz.js?v=da6e48fa80';
 
 export const GAIN_V = 0.5;
 export const GAIN_I = 0.25;

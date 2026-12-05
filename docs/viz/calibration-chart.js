@@ -1,7 +1,7 @@
 // 第三章圖解：三點分段校正的折線圖，加上「與單一斜率的差」放大條。
 // 可直接在圖上拖曳，會同步上方的 raw 滑桿。
-import { threePoint } from '../math.js?v=8acf5f05df';
-import { fmt, linear, pointerX } from '../lib/viz.js?v=8acf5f05df';
+import { threePoint } from '../math.js?v=da6e48fa80';
+import { fmt, linear, pointerX } from '../lib/viz.js?v=da6e48fa80';
 
 export const POINTS = { rNeg: -10000, r0: 0, rPos: 10000, yNeg: -100, y0: 0, yPos: 102 };
 const singleGain = (POINTS.y0 - POINTS.yNeg) / (POINTS.r0 - POINTS.rNeg); // 只用負段斜率

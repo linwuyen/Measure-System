@@ -1,10 +1,10 @@
 // 第三章：三點校正、支路補償與時間對齊。
-import { cpu, ref, head, tag, bottom } from '../lib/ui.js?v=8acf5f05df';
-import * as centerDiff from '../viz/center-diff.js?v=8acf5f05df';
-import * as calChart from '../viz/calibration-chart.js?v=8acf5f05df';
-import { practice } from '../lib/practice.js?v=8acf5f05df';
-import { threePoint } from '../math.js?v=8acf5f05df';
-import { centeredTimingExample } from '../measurement-examples.js?v=8acf5f05df';
+import { cpu, ref, head, tag, bottom } from '../lib/ui.js?v=da6e48fa80';
+import * as centerDiff from '../viz/center-diff.js?v=da6e48fa80';
+import * as calChart from '../viz/calibration-chart.js?v=da6e48fa80';
+import { practice } from '../lib/practice.js?v=da6e48fa80';
+import { threePoint } from '../math.js?v=da6e48fa80';
+import { centeredTimingExample } from '../measurement-examples.js?v=da6e48fa80';
 
 export function render(){return head('03','數字，要先對上真實世界。','ADC 的 1000 個刻度，不會自動等於 1000 V。校正就像替一把尺確認零點和刻度；補償則是扣掉感測器一起量到、但不屬於負載的部分。',tag('互動數值均為教學示例','demo')+tag('三點校正與 G/C 為提案','proposal'))+`
 <div class="callout amber"><strong>現況要先記住：</strong>384 基準版本的量測 getter 有效時給 gain=1、offset=0，結果仍標示 unqualified。下方示範是理解提案，不是已完成的板上校正。</div>

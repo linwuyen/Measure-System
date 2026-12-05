@@ -1,6 +1,6 @@
 // 第二章圖解：GS1 環形暫存區。DMA 以 100 kHz 持續寫入，CPU 每隔一段時間才來讀。
 // 數字依第二章：256 frames、guard 8 frames、100 kHz → 保護邊界 (256 − 8) ÷ 100 kHz = 2.48 ms。
-import { fmt, play, stopWhenDetached } from '../lib/viz.js?v=8acf5f05df';
+import { fmt, play, stopWhenDetached } from '../lib/viz.js?v=da6e48fa80';
 
 export const RING = 256;
 export const GUARD = 8;

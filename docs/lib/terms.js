@@ -1,5 +1,5 @@
 // 正文名詞解釋：每頁每個名詞只標第一次出現，點一下（或按 Enter）跳出名詞表裡的解釋。
-import { glossary } from './glossary.js?v=8acf5f05df';
+import { glossary } from './glossary.js?v=da6e48fa80';
 
 // [正文裡的寫法, 名詞表第一欄, 是否區分大小寫]
 // 只收縮寫與英文術語：中文常用詞（例如「校正」）出現太頻繁，標了反而干擾閱讀。
@@ -51,7 +51,7 @@ export function findTerms(text, seen = new Set()) {
   return out;
 }
 
-const SKIP = '[aria-live], [role="status"], .lab-explanation, a, button, code, pre, kbd, h1, h2, h3, h4, th, label, select, option, textarea, input, output, svg, summary, .formula, .file-tree, .codeblock, .glossary-grid, .viz-controls, .viz-readout, .viz-status, .metric, .tag, .chapter-tags, .pipeline, .milestones, .exercise-options, .exercise-feedback, .source-ref, .acc-slots, .acc-rows, .term, .formula-card .math';
+const SKIP = '[aria-live], [role="status"], .lab-explanation, a, button, code, pre, kbd, h1, h2, h3, h4, th, label, select, option, textarea, input, output, svg, summary, .formula, .file-tree, .codeblock, .glossary-grid, .viz-controls, .viz-readout, .viz-status, .metric, .tag, .chapter-tags, .pipeline, .milestones, .exercise-options, .exercise-feedback, .source-ref, .acc-slots, .acc-rows, .term, .formula-card .math, .formula-card small';
 
 /** 把 root 內正文的名詞包成可點按鈕。回傳標記數量。 */
 export function markTerms(root) {
