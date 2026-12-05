@@ -72,3 +72,42 @@ export function mergedRms(windows) {
   }
   return Math.sqrt(sumSquares / sampleCount);
 }
+
+/** 一窗配對樣本的平均、總 RMS 與有功功率；v 與 i 必須等長且一一對應同一時刻。 */
+export function windowMetrics(v, i) {
+  if (!Array.isArray(v) || !Array.isArray(i) || v.length === 0 || v.length !== i.length) {
+    throw new RangeError('電壓與電流樣本必須是等長、非空的陣列。');
+  }
+  let sv = 0, si = 0, sv2 = 0, si2 = 0, svi = 0;
+  for (let k = 0; k < v.length; k++) {
+    requireFinite(v[k], '電壓樣本');
+    requireFinite(i[k], '電流樣本');
+    sv += v[k];
+    si += i[k];
+    sv2 += v[k] * v[k];
+    si2 += i[k] * i[k];
+    svi += v[k] * i[k];
+  }
+  const n = v.length;
+  const vrms = Math.sqrt(sv2 / n);
+  const irms = Math.sqrt(si2 / n);
+  const p = svi / n;
+  const s = vrms * irms;
+  return { vavg: sv / n, iavg: si / n, vrms, irms, p, s, pf: s <= RATIO_EPSILON ? null : p / s };
+}
+
+/**
+ * 中心差分支路補償（交接提案的教學版）：用 n−2、n−1、n 三筆電壓估計 n−1 時刻的 dv/dt，
+ * 再從 shunt 電流扣掉 G·v 與 C·dv/dt。回傳值都屬於 n−1 時刻。
+ */
+export function centeredLoadCurrent({ vPrev2, vPrev1, vNow, fs, g, c, iShunt }) {
+  for (const [value, label] of [[vPrev2, 'v[n−2]'], [vPrev1, 'v[n−1]'], [vNow, 'v[n]'], [fs, 'Fs'], [g, 'G'], [c, 'C'], [iShunt, 'i_shunt']]) {
+    requireFinite(value, label);
+  }
+  if (fs <= 0) throw new RangeError('Fs 必須大於零。');
+  const slope = (vNow - vPrev2) * fs / 2;
+  const iResistive = g * vPrev1;
+  const iCapacitive = c * slope;
+  const iLoad = iShunt - iResistive - iCapacitive;
+  return { slope, iResistive, iCapacitive, iLoad, power: vPrev1 * iLoad };
+}

@@ -1,6 +1,7 @@
 // 第四章：互動功率實驗室。
-import { base, cpu, link, ref, head, tag, bottom, waveSvg } from '../lib/ui.js?v=0bcae63a8c';
-import { sineMetrics, mergedRms } from '../math.js?v=0bcae63a8c';
+import { base, cpu, link, ref, head, tag, bottom, waveSvg } from '../lib/ui.js?v=a9f2752955';
+import { practice } from '../lib/practice.js?v=a9f2752955';
+import { sineMetrics, mergedRms } from '../math.js?v=a9f2752955';
 
 export function render(){return head('04','拖動波形，讓公式變直覺。','先用理想正弦波理解 RMS、功率與相位。這是一個教學實驗室，所有數字都由你的設定計算，不會讀取或控制任何設備。',tag('整週期理想正弦波','demo')+tag('非板上實測','demo'))+`
 <div class="sim-layout">
@@ -59,7 +60,7 @@ export function render(){return head('04','拖動波形，讓公式變直覺。'
 <details>
 <summary>進階：180° 出現負功率，是程式壞了嗎？</summary>
 <p>不一定。正負號依電壓與電流的方向定義；負功率可以表示能量方向相反。384 基準版本的核心<b>已保留 signed P / PF</b>：P 依帶符號乘積計算，PF = P/S 並限制在 −1 到 +1。既有反向電流測試也明訂 P = −1、PF = −1。這是現有核心能力；三點 ADC 校正與 G/C 支路補償仍是提案，板上方向與精度仍需驗證。舊 377 的 PF 規則不同，不能混用。這裡核對了程式與測試內容，並未執行韌體測試。</p>
-<p>對照來源：${link(cpu+'Measurement_module/measurement_core.c#L255-L269','帶符號的 P 與 PF 計算')}、${link(base+'tests/measurement_core_test.py#L141-L145','反向電流案例')}。</p></details></div>${ref('§3.4、§6.5、§8',cpu+'Measurement_module/measurement_core.c','現有統計核心')}${bottom('power','verify')}`;}
+<p>對照來源：${link(cpu+'Measurement_module/measurement_core.c#L255-L269','帶符號的 P 與 PF 計算')}、${link(base+'tests/measurement_core_test.py#L141-L145','反向電流案例')}。</p></details></div>${ref('§3.4、§6.5、§8',cpu+'Measurement_module/measurement_core.c','現有統計核心')}${practice('power')}${bottom('power','verify')}`;}
 
 const FLAT_LINE = 'M25,115 L575,115';
 

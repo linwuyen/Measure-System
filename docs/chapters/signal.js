@@ -1,5 +1,6 @@
 // 第二章：從 ADC 到發布的資料流。
-import { cpu, esc, link, ref, head, tag, bottom } from '../lib/ui.js?v=0bcae63a8c';
+import { cpu, esc, link, ref, head, tag, bottom } from '../lib/ui.js?v=a9f2752955';
+import { practice } from '../lib/practice.js?v=a9f2752955';
 
 const stages=[
  {name:'ADC 取樣',en:'01 / ACQUISITION',short:'把電壓變數字',body:'ADC 像一台定時拍照的相機，把類比電壓變成整數。384 的來源是 LTC2353。這時的 raw count 只是數位刻度，還沒有保證是我們想要的伏特或安培。',read:'SPIC_module/meas_dds_module.c',note:'先確認通道、極性、ADC 格式和取樣設定；不能直接把 count 當 V。'},
@@ -41,7 +42,7 @@ export function render(){return head('02','跟著一筆資料，走完整條路�
 <tr><td>時間設定</td><td>120 kHz Timer；CLA 兩組工作交替</td><td>100 kHz 取樣設定</td></tr>
 <tr><td>校正</td><td>正負段增益；既有支路扣除</td><td>getter 單位增益；物理校正未接妥</td></tr>
 <tr><td>窗口</td><td>DDS wrap 驅動的狀態機，含等待空檔</td><td>固定 2048 筆，非 DDS 整週期窗</td></tr></tbody></table></div>
-<p>舊版可以幫你理解需求，但係數、通道格式、量程與排程，都需要重新核對。</p></div>${ref('§3、§4、§7',cpu+'Measurement_module/measurement_mvp_runtime.c','runtime 原始碼')}${bottom('signal','calibration')}`;}
+<p>舊版可以幫你理解需求，但係數、通道格式、量程與排程，都需要重新核對。</p></div>${ref('§3、§4、§7',cpu+'Measurement_module/measurement_mvp_runtime.c','runtime 原始碼')}${practice('signal')}${bottom('signal','calibration')}`;}
 
 function updateStage(main, i) {
   const s = stages[i];

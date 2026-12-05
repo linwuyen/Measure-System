@@ -1,5 +1,6 @@
 // 第五章：驗證層次、測試命令與故障排查。
-import { base, ref, code, head, tag, bottom } from '../lib/ui.js?v=0bcae63a8c';
+import { base, ref, code, head, tag, bottom } from '../lib/ui.js?v=a9f2752955';
+import { practice } from '../lib/practice.js?v=a9f2752955';
 
 const diagnostics={
  environment:{title:'先排除工具與路徑問題',body:'先依 <a href="#setup">附錄：準備工具</a> 檢查測試與 C 原始碼路徑。這支 core 測試依 CC → gcc → clang → cc 搜尋，需要支援 GCC 風格 C99 旗標的編譯器；只有 Python 或 CCS 還不夠。CalledProcessError 是子程式失敗的摘要，往上找第一個編譯錯誤或斷言訊息，保存完整命令與輸出。',evidence:'環境版本、工作目錄、原始錯誤、exit code。'},
@@ -55,7 +56,7 @@ foreach ($measurementTest in $measurementTests) {
 <h2>遇到問題，第一步查哪裡？</h2><label for="diagnostic" class="tiny">選一個你遇到的情境</label><select class="diagnostic-select" id="diagnostic"><option value="environment">找不到 Python、編譯器或測試檔</option><option value="math">測試執行了，但算出的值不對</option><option value="units">畫面有 V/A/W，卻不知道準不準</option><option value="timing">單元測試通過，連續運轉卻漏資料</option><option value="mixed">P、S、PF 看起來彼此對不上</option></select>
 <div class="diagnostic-result" id="diagnostic-result" aria-live="polite"></div></div>
 <div class="panel">
-<h3>每次驗證，保留這張紀錄</h3>${code('日期／操作者：\n專案、分支、SHA：\n未提交修改：\n工具鏈與版本：\n執行命令／測試案例：\n原始輸出與 exit code：\n比對的獨立標準答案：\n結論與仍未涵蓋的條件：','可複製的驗證紀錄範本')}<p class="tiny">保存完整原始紀錄，避免只留下「PASS」截圖而失去版本與條件。</p></div>${ref('§10、§11',base+'tests/measurement_core_test.py','既有 core host test')}${bottom('verify','roadmap')}`;}
+<h3>每次驗證，保留這張紀錄</h3>${code('日期／操作者：\n專案、分支、SHA：\n未提交修改：\n工具鏈與版本：\n執行命令／測試案例：\n原始輸出與 exit code：\n比對的獨立標準答案：\n結論與仍未涵蓋的條件：','可複製的驗證紀錄範本')}<p class="tiny">保存完整原始紀錄，避免只留下「PASS」截圖而失去版本與條件。</p></div>${ref('§10、§11',base+'tests/measurement_core_test.py','既有 core host test')}${practice('verify')}${bottom('verify','roadmap')}`;}
 
 function updateDiagnostic(main) {
   const d = diagnostics[main.querySelector('#diagnostic').value];

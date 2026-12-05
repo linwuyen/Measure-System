@@ -1,6 +1,7 @@
 // 第一章：找到正確的起點，跑第一個測試。
-import { base, link, ref, code, head, tag, bottom, check } from '../lib/ui.js?v=0bcae63a8c';
-import { dcWalkthrough } from '../first-test-guide.js?v=0bcae63a8c';
+import { base, link, ref, code, head, tag, bottom, check } from '../lib/ui.js?v=a9f2752955';
+import { practice } from '../lib/practice.js?v=a9f2752955';
+import { dcWalkthrough } from '../first-test-guide.js?v=a9f2752955';
 
 export function render(){return head('01','先找到正確的起點。','這一章的目標不是立即改程式，而是確認：你看的是哪份專案、哪個版本，以及第一個測試應該在哪裡執行。',tag('操作入門')+tag('不需要連接設備','demo'))+`
 <div class="callout"><strong>先分清兩個資料夾。</strong><br><b>Measure-System</b> 是這份教學網站的專案；交接文件描述的韌體在 <b>ASR5K_v2_28384</b>。下方測試命令要在韌體專案根目錄執行，不能直接貼到教學網站專案裡。</div>
@@ -32,6 +33,7 @@ export function render(){return head('01','先找到正確的起點。','這一�
 <p>先開啟並閱讀 <code>tests/measurement_core_test.py</code>。這支腳本會編譯 C 程式，所以除了 Python 還需要 gcc 或 clang；第一次執行前，建議先照 <a href="#setup/讓第一個測試找得到檔案也找得到-c-編譯器">附錄的路徑與編譯器檢查</a> 確認。然後在韌體根目錄執行：</p>${code('python tests/measurement_core_test.py\n$LASTEXITCODE')}<div class="result-note"><b>判讀方式：</b>先等 Python 命令結束、游標回到提示字元，再立即輸入第二行 <code>$LASTEXITCODE</code>：它顯示上一個外部程式的結束碼。這支腳本應印出 <code>MEASUREMENT_CORE_EXECUTABLE=PASS</code> 且結束碼為 0，才算這次腳本通過；不一定會有「失敗數量」報表。若 Python 根本沒啟動，這個變數可能仍是舊值，不能用舊的 0 判成功。缺編譯器與斷言失敗是不同問題。</div>
 <div class="callout amber"><b>本教材未執行這個韌體測試。</b> 這是交接列出的既有命令與操作說明，不是已取得的 PASS 報告。本網站自己的互動公式測試也不能代替韌體測試。</div></section></div>
 ${dcWalkthrough({code,link,base})}
+${practice('start')}
 <div class="panel">
 <h3>本章完成標準</h3>
 <ul class="checklist">${check('start-repo','我知道 Measure-System 和 ASR5K_v2_28384 的角色不同。')}${check('start-sha','我能記錄分支、SHA，並辨認未提交的修改。')}${check('start-test','我知道第一個測試在哪裡執行，以及環境錯誤要怎麼分辨。')}${check('start-dc','我能用 8 筆 raw=4 的測資，算出 Vrms=2 V、Irms=1 A、P=2 W。')}</ul>

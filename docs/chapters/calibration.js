@@ -1,7 +1,8 @@
 // 第三章：三點校正、支路補償與時間對齊。
-import { cpu, ref, head, tag, bottom } from '../lib/ui.js?v=0bcae63a8c';
-import { threePoint } from '../math.js?v=0bcae63a8c';
-import { centeredTimingExample } from '../measurement-examples.js?v=0bcae63a8c';
+import { cpu, ref, head, tag, bottom } from '../lib/ui.js?v=a9f2752955';
+import { practice } from '../lib/practice.js?v=a9f2752955';
+import { threePoint } from '../math.js?v=a9f2752955';
+import { centeredTimingExample } from '../measurement-examples.js?v=a9f2752955';
 
 export function render(){return head('03','數字，要先對上真實世界。','ADC 的 1000 個刻度，不會自動等於 1000 V。校正就像替一把尺確認零點和刻度；補償則是扣掉感測器一起量到、但不屬於負載的部分。',tag('互動數值均為教學示例','demo')+tag('三點校正與 G/C 為提案','proposal'))+`
 <div class="callout amber"><strong>現況要先記住：</strong>384 基準版本的量測 getter 有效時給 gain=1、offset=0，結果仍標示 unqualified。下方示範是理解提案，不是已完成的板上校正。</div>
@@ -45,7 +46,7 @@ ${centeredTimingExample()}
 <div class="quiz">
 <h3>確認理解：畫面已經顯示「Vrms」，代表量測完成校正了嗎？</h3>
 <div class="quiz-options"><button data-quiz="cal" data-correct="false">有這個欄位就代表完成了</button><button data-quiz="cal" data-correct="true">還要看係數、單位與有效性</button></div>
-<div class="quiz-feedback" id="quiz-cal" role="status"></div></div>${ref('§4.2、§5、§6.1–6.4',cpu+'Calibration_module/calibration_runtime.c#L121','量測校正 getter')}${bottom('calibration','power')}`;}
+<div class="quiz-feedback" id="quiz-cal" role="status"></div></div>${ref('§4.2、§5、§6.1–6.4',cpu+'Calibration_module/calibration_runtime.c#L121','量測校正 getter')}${practice('calibration')}${bottom('calibration','power')}`;}
 
 const demoPoints = { rNeg: -10000, r0: 0, rPos: 10000, yNeg: -100, y0: 0, yPos: 102 };
 

@@ -1,6 +1,7 @@
 // 第六章：開發順序與驗收。
-import { ref, code, head, tag, bottom, check } from '../lib/ui.js?v=0bcae63a8c';
-import { phaseACriteria } from '../measurement-examples.js?v=0bcae63a8c';
+import { ref, code, head, tag, bottom, check } from '../lib/ui.js?v=a9f2752955';
+import { practice } from '../lib/practice.js?v=a9f2752955';
+import { phaseACriteria } from '../measurement-examples.js?v=a9f2752955';
 
 export function render(){return head('06','一次只完成一個可驗證的小步驟。','真正的開發順序，是先讓資料與公式站得住腳，再接排程、介面與硬體。這是根據交接整理的建議路線，並非完成進度表。',tag('建議開發順序','proposal')+tag('完成狀態須由新證據決定','verify'))+`
 <div class="milestones">${[['A','係數身份'],['B','逐筆校正'],['C','功率統計'],['D','連續吞吐'],['E','一致發布'],['F','目標建置'],['G','板上精度']].map(([a,b])=>`<div class="milestone"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
@@ -50,6 +51,7 @@ ${phaseACriteria({code})}
 <tr><td>窗口</td><td>2048 固定筆數；四窗逐指標平均</td><td>首版固定窗、合併 moments；整週期窗後續審核</td></tr>
 <tr><td>結果發布</td><td>SPIB 與單值半字 latch</td><td>結果 generation 或整批 snapshot；地址待定</td></tr>
 <tr><td>係數耐久保存</td><td>不能由本交接認定已完成</td><td>先 RAM，另確認 NVM 後端與掉電恢復</td></tr></tbody></table></div></div>
+${practice('roadmap')}
 <div class="panel">
 <h3>你已經能帶著問題讀專案了</h3>
 <ul class="checklist">${check('end-flow','我能說出一筆資料經過哪些站。')}${check('end-units','我知道 raw count 與物理 V/A 的差別。')}${check('end-accuracy','我能區分 host PASS、build PASS、timing 與精度。')}${check('end-next','我能寫出下一個小任務及它需要的證據。')}</ul></div>${ref('§7–§11；implementation plan 分階段提案')}${bottom('roadmap','sources')}`;}

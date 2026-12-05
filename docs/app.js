@@ -1,17 +1,18 @@
 // 路由、導覽與全域互動。各章內容與章內互動在 chapters/*.js。
-import { chapters, lessonIds, chapterTitle } from './lib/chapters.js?v=0bcae63a8c';
-import { completed, checklistState, persistProgress, persistChecklist, resetAll } from './lib/state.js?v=0bcae63a8c';
-import { completeLabel, toast } from './lib/ui.js?v=0bcae63a8c';
-import { parseHash, addSectionAnchors, scrollToSection } from './lib/anchors.js?v=0bcae63a8c';
-import * as overview from './chapters/overview.js?v=0bcae63a8c';
-import * as start from './chapters/start.js?v=0bcae63a8c';
-import * as signal from './chapters/signal.js?v=0bcae63a8c';
-import * as calibration from './chapters/calibration.js?v=0bcae63a8c';
-import * as power from './chapters/power.js?v=0bcae63a8c';
-import * as verify from './chapters/verify.js?v=0bcae63a8c';
-import * as roadmap from './chapters/roadmap.js?v=0bcae63a8c';
-import * as setup from './chapters/setup.js?v=0bcae63a8c';
-import * as sources from './chapters/sources.js?v=0bcae63a8c';
+import { chapters, lessonIds, chapterTitle } from './lib/chapters.js?v=a9f2752955';
+import { completed, checklistState, persistProgress, persistChecklist, resetAll } from './lib/state.js?v=a9f2752955';
+import { completeLabel, toast } from './lib/ui.js?v=a9f2752955';
+import { bindPractice } from './lib/practice.js?v=a9f2752955';
+import { parseHash, addSectionAnchors, scrollToSection } from './lib/anchors.js?v=a9f2752955';
+import * as overview from './chapters/overview.js?v=a9f2752955';
+import * as start from './chapters/start.js?v=a9f2752955';
+import * as signal from './chapters/signal.js?v=a9f2752955';
+import * as calibration from './chapters/calibration.js?v=a9f2752955';
+import * as power from './chapters/power.js?v=a9f2752955';
+import * as verify from './chapters/verify.js?v=a9f2752955';
+import * as roadmap from './chapters/roadmap.js?v=a9f2752955';
+import * as setup from './chapters/setup.js?v=a9f2752955';
+import * as sources from './chapters/sources.js?v=a9f2752955';
 
 const pages = { overview, start, signal, calibration, power, verify, roadmap, setup, sources };
 const main = document.querySelector('#main');
@@ -95,6 +96,7 @@ function route(initial = false) {
   renderNav(id);
   bindCommon(id);
   page.bind?.(main);
+  bindPractice(main, id);
   addSectionAnchors(main, id, copySectionLink);
   if (scrollToSection(main, section)) return;
   if (!initial) {
