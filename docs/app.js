@@ -2,6 +2,7 @@
 import { chapters, lessonIds, chapterTitle } from './lib/chapters.js';
 import { completed, checklistState, persistProgress, persistChecklist, resetAll } from './lib/state.js';
 import { completeLabel, toast } from './lib/ui.js';
+import { parseHash, addSectionAnchors, scrollToSection } from './lib/anchors.js';
 import * as overview from './chapters/overview.js';
 import * as start from './chapters/start.js';
 import * as signal from './chapters/signal.js';
@@ -15,6 +16,7 @@ const pages = { overview, start, signal, calibration, power, verify, roadmap, so
 const main = document.querySelector('#main');
 const sidebar = document.querySelector('#sidebar');
 const menuToggle = document.querySelector('#menu-toggle');
+let currentId = null;
 
 function closeMenu() {
   sidebar.classList.remove('open');
@@ -63,12 +65,27 @@ function bindCommon(id) {
   }));
 }
 
+async function copySectionLink(url) {
+  try {
+    await navigator.clipboard.writeText(url);
+    toast('已複製這一節的連結');
+  } catch {}
+}
+
 function route(initial = false) {
-  let id = location.hash.slice(1) || 'overview';
+  let { chapter: id, section } = parseHash(location.hash);
+  id ||= 'overview';
   if (!Object.hasOwn(pages, id)) {
     id = 'overview';
+    section = '';
     history.replaceState(null, '', '#overview');
   }
+  // 同一章內跳小節：不重繪，保留滑桿與勾選狀態。
+  if (id === currentId && section) {
+    scrollToSection(main, section);
+    return;
+  }
+  currentId = id;
   const page = pages[id];
   main.innerHTML = page.render();
   document.querySelector('#breadcrumb-title').textContent = chapterTitle(id);
@@ -77,6 +94,8 @@ function route(initial = false) {
   renderNav(id);
   bindCommon(id);
   page.bind?.(main);
+  addSectionAnchors(main, id, copySectionLink);
+  if (scrollToSection(main, section)) return;
   if (!initial) {
     window.scrollTo({ top: 0, behavior: 'instant' });
     main.focus({ preventScroll: true });
@@ -98,6 +117,7 @@ document.addEventListener('click', (e) => {
 });
 document.querySelector('#reset-progress').addEventListener('click', () => {
   resetAll();
+  currentId = null;
   route(true);
   toast('已重設學習進度與勾選');
 });
