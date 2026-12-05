@@ -1,6 +1,6 @@
 // 各章共用的 HTML 片段。內容是靜態教材；使用者輸入一律經過 esc()。
-import { chapters } from './chapters.js?v=258a1d034c';
-import { completed, checklistState } from './state.js?v=258a1d034c';
+import { chapters } from './chapters.js?v=a54421e292';
+import { completed, checklistState } from './state.js?v=a54421e292';
 
 export { chapters };
 

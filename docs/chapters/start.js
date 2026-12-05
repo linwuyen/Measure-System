@@ -1,8 +1,8 @@
 // 第一章：找到正確的起點，跑第一個測試。
-import { base, link, ref, code, head, tag, bottom, check } from '../lib/ui.js?v=258a1d034c';
-import * as accumulator from '../viz/accumulator.js?v=258a1d034c';
-import { practice } from '../lib/practice.js?v=258a1d034c';
-import { dcWalkthrough } from '../first-test-guide.js?v=258a1d034c';
+import { base, link, ref, code, head, tag, bottom, check } from '../lib/ui.js?v=a54421e292';
+import * as accumulator from '../viz/accumulator.js?v=a54421e292';
+import { practice } from '../lib/practice.js?v=a54421e292';
+import { dcWalkthrough } from '../first-test-guide.js?v=a54421e292';
 
 export function render(){return head('01','先找到正確的起點。','這一章的目標不是立即改程式，而是確認：你看的是哪份專案、哪個版本，以及第一個測試應該在哪裡執行。',tag('操作入門')+tag('不需要連接設備','demo'))+`
 <div class="callout"><strong>先分清兩個資料夾。</strong><br><b>Measure-System</b> 是這份教學網站的專案；交接文件描述的韌體在 <b>ASR5K_v2_28384</b>。下方測試命令要在韌體專案根目錄執行，不能直接貼到教學網站專案裡。</div>
