@@ -1,8 +1,8 @@
 // 第四章：互動功率實驗室。
-import { base, cpu, link, ref, head, tag, bottom, waveSvg } from '../lib/ui.js?v=c50f442100';
-import * as pcurve from '../viz/power-curve.js?v=c50f442100';
-import { practice } from '../lib/practice.js?v=c50f442100';
-import { sineMetrics, mergedRms } from '../math.js?v=c50f442100';
+import { base, cpu, link, ref, head, tag, bottom, waveSvg } from '../lib/ui.js?v=da6e48fa80';
+import * as pcurve from '../viz/power-curve.js?v=da6e48fa80';
+import { practice } from '../lib/practice.js?v=da6e48fa80';
+import { sineMetrics, mergedRms } from '../math.js?v=da6e48fa80';
 
 export function render(){return head('04','拖動波形，讓公式變直覺。','先用理想正弦波理解 RMS、功率與相位。這是一個教學實驗室，所有數字都由你的設定計算，不會讀取或控制任何設備。',tag('整週期理想正弦波','demo')+tag('非板上實測','demo'))+`
 <div class="sim-layout">

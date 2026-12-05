@@ -1,20 +1,22 @@
 // 路由、導覽與全域互動。各章內容與章內互動在 chapters/*.js。
-import { chapters, lessonIds, chapterTitle } from './lib/chapters.js?v=c50f442100';
-import { completed, checklistState, persistProgress, persistChecklist, resetAll } from './lib/state.js?v=c50f442100';
-import { completeLabel, toast } from './lib/ui.js?v=c50f442100';
-import { bindPractice } from './lib/practice.js?v=c50f442100';
-import { parseHash, addSectionAnchors, scrollToSection } from './lib/anchors.js?v=c50f442100';
-import * as overview from './chapters/overview.js?v=c50f442100';
-import * as start from './chapters/start.js?v=c50f442100';
-import * as signal from './chapters/signal.js?v=c50f442100';
-import * as calibration from './chapters/calibration.js?v=c50f442100';
-import * as power from './chapters/power.js?v=c50f442100';
-import * as verify from './chapters/verify.js?v=c50f442100';
-import * as roadmap from './chapters/roadmap.js?v=c50f442100';
-import * as setup from './chapters/setup.js?v=c50f442100';
-import * as sources from './chapters/sources.js?v=c50f442100';
+import { chapters, lessonIds, chapterTitle } from './lib/chapters.js?v=da6e48fa80';
+import { completed, checklistState, persistProgress, persistChecklist, resetAll } from './lib/state.js?v=da6e48fa80';
+import { completeLabel, toast } from './lib/ui.js?v=da6e48fa80';
+import { bindPractice } from './lib/practice.js?v=da6e48fa80';
+import { markTerms, closeTerm, installTermPopover } from './lib/terms.js?v=da6e48fa80';
+import { parseHash, addSectionAnchors, scrollToSection } from './lib/anchors.js?v=da6e48fa80';
+import * as overview from './chapters/overview.js?v=da6e48fa80';
+import * as start from './chapters/start.js?v=da6e48fa80';
+import * as signal from './chapters/signal.js?v=da6e48fa80';
+import * as calibration from './chapters/calibration.js?v=da6e48fa80';
+import * as power from './chapters/power.js?v=da6e48fa80';
+import * as verify from './chapters/verify.js?v=da6e48fa80';
+import * as roadmap from './chapters/roadmap.js?v=da6e48fa80';
+import * as formulas from './chapters/formulas.js?v=da6e48fa80';
+import * as setup from './chapters/setup.js?v=da6e48fa80';
+import * as sources from './chapters/sources.js?v=da6e48fa80';
 
-const pages = { overview, start, signal, calibration, power, verify, roadmap, setup, sources };
+const pages = { overview, start, signal, calibration, power, verify, roadmap, formulas, setup, sources };
 const main = document.querySelector('#main');
 const sidebar = document.querySelector('#sidebar');
 const menuToggle = document.querySelector('#menu-toggle');
@@ -97,6 +99,8 @@ function route(initial = false) {
   bindCommon(id);
   page.bind?.(main);
   bindPractice(main, id);
+  closeTerm();
+  if (id !== 'sources') markTerms(main);
   addSectionAnchors(main, id, copySectionLink);
   if (scrollToSection(main, section)) return;
   if (!initial) {
@@ -129,5 +133,6 @@ document.querySelector('.skip-link').addEventListener('click', (e) => {
   main.focus({ preventScroll: true });
   main.scrollIntoView({ block: 'start' });
 });
+installTermPopover();
 window.addEventListener('hashchange', () => route());
 route(true);
