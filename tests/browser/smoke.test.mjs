@@ -183,3 +183,68 @@ test('mobile menu opens and closes with Escape', async () => {
   assert.equal(await page.locator('#menu-toggle').getAttribute('aria-expanded'), 'false');
   await page.context().close();
 });
+
+test('ch1 accumulator needs a finish step before showing results', async () => {
+  const page = await open('#start');
+  const viz = page.locator('[data-viz="accumulator"]');
+  for (let k = 0; k < 8; k++) await viz.locator('[data-acc="step"]').click();
+  assert.equal(await viz.locator('[data-res="vrms"]').innerText(), '—');
+  await viz.locator('[data-acc="step"]').click();
+  assert.equal(await viz.locator('[data-res="vrms"]').innerText(), '2.00');
+  assert.equal(await viz.locator('[data-res="p"]').innerText(), '2.00');
+  await page.context().close();
+});
+
+test('ch2 ring buffer reports overrun beyond 2.48 ms', async () => {
+  const page = await open('#signal');
+  const viz = page.locator('[data-viz="ring"]');
+  await viz.locator('[data-ring="gap"]').fill('3');
+  for (let k = 0; k < 31; k++) await viz.locator('[data-ring="step"]').click();
+  assert.match(await viz.locator('[data-ring="status"]').innerText(), /覆寫/);
+  await viz.locator('[data-ring="gap"]').fill('2');
+  for (let k = 0; k < 21; k++) await viz.locator('[data-ring="step"]').click();
+  assert.match(await viz.locator('[data-ring="status"]').innerText(), /跟得上/);
+  await page.context().close();
+});
+
+test('ch3 dragging on the calibration chart moves the slider', async () => {
+  const page = await open('#calibration');
+  const svg = page.locator('[data-viz="calchart"] svg');
+  await svg.scrollIntoViewIfNeeded();
+  const box = await svg.boundingBox();
+  await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.4);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.25, box.y + box.height * 0.4);
+  await page.mouse.up();
+  assert.ok(Number(await page.locator('#raw-slider').inputValue()) < 0, 'left side of the chart is negative raw');
+  assert.match(await page.locator('#cal-result').innerText(), /^-\d/);
+  const cd = page.locator('[data-viz="centerdiff"]');
+  for (let k = 0; k < 3; k++) await cd.locator('[data-cd="next"]').click();
+  assert.match(await cd.locator('[data-cd="out"]').innerText(), /#1/);
+  await cd.locator('[data-cd="drop"]').click();
+  assert.match(await cd.locator('[data-cd="status"]').innerText(), /缺樣/);
+  await page.context().close();
+});
+
+test('ch4 power curve mean follows the lab', async () => {
+  const page = await open('#power');
+  await page.locator('[data-phase="90"]').click();
+  assert.equal(await page.locator('[data-pc="avg"]').innerText(), '0.00');
+  await page.locator('[data-phase="180"]').click();
+  assert.equal(await page.locator('[data-pc="avg"]').innerText(), await page.locator('#m-p').innerText().then((t) => t.replace('-', '−')));
+  await page.context().close();
+});
+
+test('ch5 evidence and ch6 stages respond to clicks', async () => {
+  const page = await open('#verify');
+  const ev = page.locator('[data-viz="evidence"]');
+  await ev.locator('[data-ev="host"]').click();
+  assert.match(await ev.locator('[data-state="formula"]').innerText(), /有證據/);
+  assert.match(await ev.locator('[data-state="realtime"]').innerText(), /尚未證明/);
+  assert.match(await ev.locator('[data-state="untested"]').innerText(), /無法證明/);
+  await page.goto(`${baseUrl}#roadmap`);
+  await page.locator('[data-ms="D"]').click();
+  assert.match(await page.locator('[data-ms-detail]').innerText(), /排程/);
+  assert.equal(await page.locator('[data-ms="B"].before').count(), 1);
+  await page.context().close();
+});
