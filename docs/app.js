@@ -1,16 +1,16 @@
 // 路由、導覽與全域互動。各章內容與章內互動在 chapters/*.js。
-import { chapters, lessonIds, chapterTitle } from './lib/chapters.js';
-import { completed, checklistState, persistProgress, persistChecklist, resetAll } from './lib/state.js';
-import { completeLabel, toast } from './lib/ui.js';
-import { parseHash, addSectionAnchors, scrollToSection } from './lib/anchors.js';
-import * as overview from './chapters/overview.js';
-import * as start from './chapters/start.js';
-import * as signal from './chapters/signal.js';
-import * as calibration from './chapters/calibration.js';
-import * as power from './chapters/power.js';
-import * as verify from './chapters/verify.js';
-import * as roadmap from './chapters/roadmap.js';
-import * as sources from './chapters/sources.js';
+import { chapters, lessonIds, chapterTitle } from './lib/chapters.js?v=94b4922148';
+import { completed, checklistState, persistProgress, persistChecklist, resetAll } from './lib/state.js?v=94b4922148';
+import { completeLabel, toast } from './lib/ui.js?v=94b4922148';
+import { parseHash, addSectionAnchors, scrollToSection } from './lib/anchors.js?v=94b4922148';
+import * as overview from './chapters/overview.js?v=94b4922148';
+import * as start from './chapters/start.js?v=94b4922148';
+import * as signal from './chapters/signal.js?v=94b4922148';
+import * as calibration from './chapters/calibration.js?v=94b4922148';
+import * as power from './chapters/power.js?v=94b4922148';
+import * as verify from './chapters/verify.js?v=94b4922148';
+import * as roadmap from './chapters/roadmap.js?v=94b4922148';
+import * as sources from './chapters/sources.js?v=94b4922148';
 
 const pages = { overview, start, signal, calibration, power, verify, roadmap, sources };
 const main = document.querySelector('#main');

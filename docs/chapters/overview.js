@@ -1,5 +1,5 @@
 // 首頁：學習路線與專案一句話介紹。
-import { link, head, waveSvg, chapters } from '../lib/ui.js';
+import { link, head, waveSvg, chapters } from '../lib/ui.js?v=94b4922148';
 
 export function render(){return `
 <section class="hero">
