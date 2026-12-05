@@ -1,8 +1,8 @@
 // 第六章：開發順序與驗收。
-import { ref, code, head, tag, bottom, check } from '../lib/ui.js?v=c50f442100';
-import * as stages from '../viz/roadmap-stages.js?v=c50f442100';
-import { practice } from '../lib/practice.js?v=c50f442100';
-import { phaseACriteria } from '../measurement-examples.js?v=c50f442100';
+import { ref, code, head, tag, bottom, check } from '../lib/ui.js?v=8acf5f05df';
+import * as stages from '../viz/roadmap-stages.js?v=8acf5f05df';
+import { practice } from '../lib/practice.js?v=8acf5f05df';
+import { phaseACriteria } from '../measurement-examples.js?v=8acf5f05df';
 
 export function render(){return head('06','一次只完成一個可驗證的小步驟。','真正的開發順序，是先讓資料與公式站得住腳，再接排程、介面與硬體。這是根據交接整理的建議路線，並非完成進度表。',tag('建議開發順序','proposal')+tag('完成狀態須由新證據決定','verify'))+`
 ${stages.milestones()}

@@ -1,30 +1,7 @@
 // 參考：名詞表、來源與適用範圍。
-import { base, old, link, ref, head, tag } from '../lib/ui.js?v=c50f442100';
+import { base, old, link, ref, head, tag } from '../lib/ui.js?v=8acf5f05df';
+import { glossary } from '../lib/glossary.js?v=8acf5f05df';
 
-const glossary=[
- ['ADC','類比轉數位','把連續電壓轉成數位刻度的元件；這個刻度仍需要轉換才能代表目標物理量。'],
- ['Raw / count','原始值／刻度','ADC 給出的數字。它有符號、位元格式與量程，並不自動等於 V 或 A。'],
- ['Calibration','校正','用可信的外部參考建立 raw 與物理量之間的關係，並記錄適用範圍與身份。'],
- ['Gain / offset','增益／位移','增益決定每個刻度的大小；位移決定零點。位移是在 raw 域還是物理域，要看公式。'],
- ['Shunt','分流電阻感測','利用已知電阻上的壓降推算電流。感測器所在位置決定它量到負載或總支路電流。'],
- ['DMA / ring','自動搬運／環形暫存區','DMA 把接收到的資料搬入記憶體；ring 會循環重用空間，CPU 必須及時消費。'],
- ['SPI / word / frame','通訊與資料單位','SPI 是晶片間通訊；word 是資料字，frame 是一組完整資料。不能假設 word 就是通用 8-bit byte。'],
- ['CPU1 / CLA','處理器／控制協同單元','不同執行資源。程式放在哪裡，需要資料交接與完整時序證據，不能只看單次加法快慢。'],
- ['Foreground / ISR','主迴圈／中斷服務','Foreground 是正常排程中的工作；ISR 是事件觸發的服務。高頻 ISR 放重運算會影響其他工作。'],
- ['Window / N','統計窗／樣本數','用來計算同一份結果的一組樣本。固定筆數窗不一定剛好含整個電氣週期。'],
- ['RMS / AVG','有效值／平均值','RMS 先平方再平均開根號；AVG 帶符號直接平均，兩者回答不同問題。'],
- ['P / S / PF / CF','功率與比例','P 是平均瞬時功率；S 是 Vrms×Irms；PF=P/S；CF=|Ipeak|/Irms。分母太小時不可盲算。'],
- ['DDS','數位波形生成','產生輸出參考波形的機制。DDS 輸出端校正和 ADC 量測校正是不同責任。'],
- ['Generation / snapshot','版本代號／一致快照','校正 generation 辨識係數版本；同一版係數可用於很多窗口，不能用它判定數值同窗。snapshot 泛指一次取得一致內容，現有程式已有內部快照。新增 result generation 與供 HMI 跨寄存器讀取的整批快照協定，在本交接中仍是提案。'],
- ['DC / AC','直流／交流成分','本教材的純 DC 例子每筆值都相同；AC 成分指扣除平均值後的變動部分。總 RMS 與 AC RMS 要分開。'],
- ['Fs / µs / G / C','取樣率與支路參數','Fs 是每秒取樣數；µs 是百萬分之一秒。G 是電導=1/R，單位 S（西門子）；C 是電容，單位 F。G 的單位 S 與視在功率的符號 S 不同，後者單位為 VA。'],
- ['Model / topology / range / span','機型／電路接法／檔位／ADC 範圍','這些條件共同決定一組係數適用在哪裡；不能只因數字看起來合理，就跨機型、接線或檔位使用。'],
- ['Getter / fit / stub','查詢函式／擬合／替身','getter 回傳指定資料；fit 從參考資料估算參數；stub 在測試中代替其他元件。測試替身不能被當成真實硬體或算法已驗證的證據。'],
- ['Validity / unqualified','有效性／尚未資格確認','資料可被解碼，不代表已通過物理校正與產品精度驗收。讀值要連狀態一起看。'],
- ['Host test / oracle','電腦端測試／標準答案','在開發電腦驗證正式邏輯；oracle 是獨立可信的參考答案，不是同一公式再寫一遍。'],
- ['SHA / branch','版本指紋／分支','branch 可繼續往前移動；完整 commit SHA 指向特定版本。測試結論要綁定版本。'],
- ['NVM / ABI','非揮發儲存／二進位規約','NVM 是斷電仍保留資料的儲存；ABI 影響型別寬度和呼叫規則。兩者都需要明確契約。']
-];
 export function render(){return head('REFERENCE','遇到陌生詞，回來這裡。','這份網站把交接內容翻譯成學習路線，並保留來源與不確定性。當你想繼續讀程式，可以從下方的固定版本連結開始。')+`
 <label for="glossary-search" class="tiny">搜尋名詞、縮寫或中文解釋</label><input id="glossary-search" class="glossary-search" type="search" placeholder="試試 ADC、校正、RMS、generation…" autocomplete="off">
 <div id="glossary-count" class="tiny" role="status">共 ${glossary.length} 個名詞</div>

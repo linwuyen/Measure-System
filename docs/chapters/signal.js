@@ -1,7 +1,7 @@
 // 第二章：從 ADC 到發布的資料流。
-import { cpu, esc, link, ref, head, tag, bottom } from '../lib/ui.js?v=c50f442100';
-import * as ring from '../viz/ring-buffer.js?v=c50f442100';
-import { practice } from '../lib/practice.js?v=c50f442100';
+import { cpu, esc, link, ref, head, tag, bottom } from '../lib/ui.js?v=8acf5f05df';
+import * as ring from '../viz/ring-buffer.js?v=8acf5f05df';
+import { practice } from '../lib/practice.js?v=8acf5f05df';
 
 const stages=[
  {name:'ADC 取樣',en:'01 / ACQUISITION',short:'把電壓變數字',body:'ADC 像一台定時拍照的相機，把類比電壓變成整數。384 的來源是 LTC2353。這時的 raw count 只是數位刻度，還沒有保證是我們想要的伏特或安培。',read:'SPIC_module/meas_dds_module.c',note:'先確認通道、極性、ADC 格式和取樣設定；不能直接把 count 當 V。'},

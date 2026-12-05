@@ -1,7 +1,7 @@
 // 第五章：驗證層次、測試命令與故障排查。
-import { base, ref, code, head, tag, bottom } from '../lib/ui.js?v=c50f442100';
-import * as evidence from '../viz/evidence.js?v=c50f442100';
-import { practice } from '../lib/practice.js?v=c50f442100';
+import { base, ref, code, head, tag, bottom } from '../lib/ui.js?v=8acf5f05df';
+import * as evidence from '../viz/evidence.js?v=8acf5f05df';
+import { practice } from '../lib/practice.js?v=8acf5f05df';
 
 const diagnostics={
  environment:{title:'先排除工具與路徑問題',body:'先依 <a href="#setup">附錄：準備工具</a> 檢查測試與 C 原始碼路徑。這支 core 測試依 CC → gcc → clang → cc 搜尋，需要支援 GCC 風格 C99 旗標的編譯器；只有 Python 或 CCS 還不夠。CalledProcessError 是子程式失敗的摘要，往上找第一個編譯錯誤或斷言訊息，保存完整命令與輸出。',evidence:'環境版本、工作目錄、原始錯誤、exit code。'},
