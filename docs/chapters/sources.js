@@ -1,5 +1,5 @@
 // 參考：名詞表、來源與適用範圍。
-import { base, old, link, ref, head, tag } from '../lib/ui.js?v=cf0c5a0691';
+import { base, old, link, ref, head, tag } from '../lib/ui.js?v=c50f442100';
 
 const glossary=[
  ['ADC','類比轉數位','把連續電壓轉成數位刻度的元件；這個刻度仍需要轉換才能代表目標物理量。'],

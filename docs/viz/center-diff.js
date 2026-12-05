@@ -1,6 +1,6 @@
 // 第三章圖解：中心差分的三筆視窗。收到第 n 筆時，才算得出 n−1 的 dv/dt；缺樣要重新暖機。
 // 教學波形：10 V、100 Hz 正弦，每週期取樣數可調，用來看「取樣越密，估計越準」。
-import { fmt, linear, play, stopWhenDetached } from '../lib/viz.js?v=cf0c5a0691';
+import { fmt, linear, play, stopWhenDetached } from '../lib/viz.js?v=c50f442100';
 
 export const AMP = 10;
 export const FREQ = 100;

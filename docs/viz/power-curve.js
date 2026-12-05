@@ -1,5 +1,5 @@
 // 第四章圖解：瞬時功率 p(t) = v(t) × i(t)。藍色面積是負載吸收、橘色是回送，平均就是 P。
-import { fmt, linear, pointerX } from '../lib/viz.js?v=cf0c5a0691';
+import { fmt, linear, pointerX } from '../lib/viz.js?v=c50f442100';
 
 /** 兩個週期的取樣；電流落後電壓 phaseDeg 度，與上方示波器相同。 */
 export function powerSeries(vPeak, iPeak, phaseDeg, n = 400) {

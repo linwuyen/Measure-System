@@ -1,7 +1,7 @@
 // 附錄：工具安裝與測試環境檢查。從第一章移出，讓概念學習不被安裝卡住。
-import { base, link, code, head, tag } from '../lib/ui.js?v=cf0c5a0691';
-import { firstTestPreparation } from '../first-test-guide.js?v=cf0c5a0691';
-import { windowsCompilerSetup } from '../measurement-examples.js?v=cf0c5a0691';
+import { base, link, code, head, tag } from '../lib/ui.js?v=c50f442100';
+import { firstTestPreparation } from '../first-test-guide.js?v=c50f442100';
+import { windowsCompilerSetup } from '../measurement-examples.js?v=c50f442100';
 
 export function render(){return head('附錄','準備工具，一次弄好。','第一章的測試需要 Git、Python 和 C 編譯器。這裡集中說明安裝與檢查；只讀第 2–4 章的概念內容時，可以先略過。',tag('操作入門')+tag('安裝時間依網路與電腦而定','demo'))+`
 <div class="callout"><strong>什麼時候需要這一頁？</strong><br>第一章的版本檢查顯示「找不到命令」，或測試出現 <code>requires C compiler</code>、<code>CalledProcessError</code> 時。完成後回到 <a href="#start">第一章</a> 繼續。</div>

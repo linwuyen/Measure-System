@@ -134,3 +134,26 @@ main :is(p,td,.result-note,.callout,.exercise-feedback,#diagnostic-result) a:not
 .ring-meter-limit{position:absolute;top:-4px;height:20px;border-left:2px dashed #8a958a}
 .ring-meter-limit span{position:absolute;top:21px;left:-28px;font:10px var(--mono);color:#6b7c75;white-space:nowrap}
 @media(max-width:760px){.ring-layout{grid-template-columns:1fr}}
+/* 第五章：證據範圍 */
+.ev-table th[data-col],.ev-table td[data-col]{text-align:center;width:72px;transition:background .15s}
+.ev-table th.on,.ev-table td.on{background:#e8f0f7}
+.ev-dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--v);background:#fffefa}
+.ev-table td.on .ev-dot{background:var(--v)}
+.ev-state{white-space:nowrap;font-size:12px;font-weight:600;color:#7b8a7a}
+.ev-state.proven{color:var(--good)}
+.ev-state.impossible{color:var(--critical)}
+.ev-table tr.proven td:first-child{color:var(--ink);font-weight:600}
+/* 第六章：可點的開發階段 */
+button.milestone{font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+button.milestone:hover{border-color:#8fb58f}
+.milestone.before{background:#eef5ec;border-color:#b9d4b4}
+
+.milestone.current{border-color:var(--teal);box-shadow:0 0 0 2px #146b5d33;background:#fffefa}
+.ms-detail{border:1px solid var(--line);background:#fffefa;border-radius:8px;padding:18px 20px;margin:-8px 0 22px}
+.ms-detail-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--ink)}
+.ms-detail-head span{font-size:12px;color:#6b7c75}
+.ms-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.ms-detail-grid small{font-size:10px;color:#74866f}
+.ms-detail-grid p{font-size:13px;line-height:1.8;margin-top:4px}
+.ms-learn{font-size:12px;color:#5e775c;margin-top:10px}
+@media(max-width:680px){.ms-detail-grid{grid-template-columns:1fr}}

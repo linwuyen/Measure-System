@@ -1,6 +1,6 @@
 // 首頁：學習路線與專案一句話介紹。
-import { tracks } from '../lib/chapters.js?v=cf0c5a0691';
-import { link, head, waveSvg, chapters } from '../lib/ui.js?v=cf0c5a0691';
+import { tracks } from '../lib/chapters.js?v=c50f442100';
+import { link, head, waveSvg, chapters } from '../lib/ui.js?v=c50f442100';
 
 const byId = (id) => chapters.find((c) => c.id === id);
 
