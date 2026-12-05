@@ -61,3 +61,5 @@ h2:hover>.heading-anchor,h3:hover>.heading-anchor,.heading-anchor:focus-visible{
 .exercise-feedback .hint{color:var(--text)}
 @media(max-width:680px){.practice{padding:20px}.exercise{padding:16px}.exercise-form input{flex:1;min-width:0;width:auto}}
 @media print{.exercise-actions,.exercise-form button{display:none}}
+/* 正文內連結需看得出可以點 */
+main :is(p,td,.result-note,.callout,.exercise-feedback,#diagnostic-result) a:not([class]){color:var(--teal);text-decoration:underline;text-underline-offset:3px}

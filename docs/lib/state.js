@@ -1,5 +1,5 @@
 // 學習進度與勾選狀態，只存在目前瀏覽器的 localStorage。
-import { lessonIds } from './chapters.js?v=a9f2752955';
+import { lessonIds } from './chapters.js?v=3bbca0cd3c';
 
 const PROGRESS_KEY = 'measure-guide-progress';
 const CHECKLIST_KEY = 'measure-guide-checklist';

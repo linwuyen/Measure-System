@@ -2,7 +2,7 @@
 
 **教學網站：[https://linwuyen.github.io/Measure-System/](https://linwuyen.github.io/Measure-System/)**
 
-繁體中文入門教材，著重實際開發與驗證。從專案與版本確認開始，依序解說 ADC 資料流、三點校正、功率、測試，以及開發順序。附互動波形、校正滑桿、名詞搜尋與本機學習進度。
+繁體中文入門教材，著重實際開發與驗證。分成兩條路線：**概念線**（第 2–4 章，不用安裝任何東西）讀懂 ADC 資料流、三點校正與功率；**動手線**（附錄、第 1、5、6 章）確認版本、跑測試、保存證據並排出開發順序。附互動波形、校正滑桿、每章自動判分的練習、名詞搜尋、小節連結與本機學習進度。
 
 本專案放的是教學網站，不是 ASR5K 韌體。網站不連接或控制設備；互動波形與校正係數均為示例。
 
@@ -13,7 +13,7 @@
 - 修改 `docs/` 中的檔案並推送到 `main`，GitHub Pages 會自動部署更新。
 - `docs/.nojekyll` 讓 GitHub 直接發布靜態檔案，不經 Jekyll 轉換。
 - 部署進度可在專案的 **Actions** 或 **Settings → Pages** 查看。
-- 更新教材 JS 時，同步更新 `index.html` 入口與 `app.js` 中相關 import 的 `?v=` 版本標記，避免瀏覽器混用新版入口與舊版教材快取。
+- 修改 `docs/` 後執行 `npm run stamp`，再一起提交。它依內容雜湊更新所有本地 import、`styles.css` 與入口的 `?v=`，避免瀏覽器混用新舊快取；CI 會擋下忘記更新的提交。
 
 ## 本機預覽
 
@@ -27,30 +27,47 @@ python -m http.server 4173 --bind 127.0.0.1 --directory docs
 
 ## 原始碼
 
-| 檔案 | 用途 |
+| 路徑 | 用途 |
 | --- | --- |
 | `docs/index.html` | 頁面外框與導覽 |
 | `docs/styles.css` | 桌面與手機版樣式 |
-| `docs/app.js` | 六章教材、互動與導航 |
+| `docs/app.js` | 路由、導覽、進度與全域互動 |
+| `docs/chapters/*.js` | 每章一檔：`render()` 產生內容，`bind()` 綁定章內互動 |
+| `docs/lib/chapters.js` | 章節目錄與兩條學習路線 |
+| `docs/lib/ui.js` | 各章共用的 HTML 片段與固定 SHA 來源網址 |
+| `docs/lib/state.js` | 閱讀進度、勾選與練習紀錄（localStorage） |
+| `docs/lib/anchors.js` | 小節連結 `#章節/小節` |
+| `docs/lib/practice.js` | 章末練習的畫面與判分互動 |
+| `docs/exercises.js` | 練習題資料與判分函式（不碰 DOM） |
 | `docs/math.js` | 教學用純數學函式 |
-| `docs/first-test-guide.js` | 工具檢查與 8 筆 DC 演算教學 |
+| `docs/first-test-guide.js` | 路徑與編譯器檢查、8 筆 DC 演算教學 |
 | `docs/measurement-examples.js` | 編譯器安裝、三筆時間對齊與校正驗收單 |
-| `tests/math.test.mjs` | 獨立預期值的公式測試 |
+| `scripts/stamp-version.mjs` | 依內容雜湊寫入 `?v=`；`--check` 只檢查 |
+| `scripts/check-syntax.mjs` | 對所有 JS 執行 `node --check` |
+| `tests/*.test.mjs` | 公式與練習題答案的獨立預期值測試 |
+| `tests/browser/smoke.test.mjs` | 逐章操作網站的瀏覽器冒煙測試 |
+
+### 新增或修改一章
+
+1. 內容寫在 `docs/chapters/<id>.js` 的 `render()`；需要互動時再匯出 `bind(main)`。
+2. 新章節加到 `docs/lib/chapters.js`，並在 `docs/app.js` 的 `pages` 註冊。
+3. 練習題加到 `docs/exercises.js`；計算題用 `math.js` 算答案，並在 `tests/exercises.test.mjs` 補上手算預期值。
+4. 執行 `npm run stamp` 與 `npm run verify`。
 
 ## 驗證網站
 
 使用 Node.js 22 或相容版本：
 
 ```powershell
-node --check docs/app.js
-node --check docs/first-test-guide.js
-node --check docs/measurement-examples.js
-node --test
+npm run verify          # 語法檢查 + 版本標記檢查 + 公式與練習題測試，不需安裝套件
+npm ci                  # 只有瀏覽器測試需要
+npx playwright install chromium
+npm run test:browser
 ```
 
-17 項公式測試涵蓋零分母、signed P/PF、不同校正中央點與不等長窗口的 RMS 合併。這些測試驗證網站的教學計算，不是 ASR5K 韌體或硬體。
+推送到 `main` 或開 PR 時，GitHub Actions（`.github/workflows/ci.yml`）會自動執行以上檢查。公式測試涵蓋零分母、signed P/PF、不同校正中央點、不等長窗口的 RMS 合併、DC 窗口統計與中心差分補償；練習題測試用獨立手算值核對答案，並確認常見錯誤（直接平均 RMS、用錯斜率段、PF 丟掉負號）會被判錯。這些測試驗證網站的教學計算，不是 ASR5K 韌體或硬體。
 
-前一輪瀏覽器檢查涵蓋六章與來源頁、60° 與 180° 功率、零電流、校正端點、進度重載、搜尋、故障引導、複製命令、鍵盤 skip link 與手機選單。
+瀏覽器測試逐章開啟桌面與 390 px 手機版，確認沒有 JavaScript 錯誤與水平溢出，並操作資料流站點、校正滑桿、功率實驗室、故障引導、名詞搜尋、練習判分與保存、閱讀進度、小節連結、所有站內連結及手機選單。
 
 ## 資料依據與界線
 
@@ -62,23 +79,4 @@ node --test
 
 教材直接核對了固定 SHA 的 calibration_runtime.c getter 與 measurement_mvp_runtime.c 設定；2026-11-14 補充時另核對 measurement_core_test.py 的編譯方式、DC／反向電流案例及 measurement_core.c 的累加與結算。其他來源行為依交接整理。沒有執行韌體測試、C28 build、燒錄、上電或板上精度驗證。部分來源連結需要對應 GitHub 存取權限。
 
-## 2026-11-14 內容補充
-
-- 第一章：C 編譯器與路徑準備、Windows x64 的 MSYS2 安裝路線、常見錯誤判讀，以及 8 筆 DC 從 raw 到測試預期值的完整手算。
-- 第三章：三筆取樣的中心差分、n−1 時刻對齊、G/C 扣除與缺樣重新暖機。
-- 第四章：澄清 384 基準核心已支援 signed P/PF，與仍待完成的物理校正分開。
-- 第六章：校正資料階段 A 的案例、回退、完整安裝、generation 與驗收條件。
-
-所有合成數值、預期測試輸出與提案均有標示；新增教材不代表取得韌體 PASS 或板上精度證據。
-
-本輪確認新增章節、展開說明、命令複製回饋與桌面／390 px 手機排版，未見瀏覽器 JavaScript 錯誤；另完成內容交叉審查、3 支教材 JS 語法檢查及既有 17 項公式測試。
-
-## 內容二次審查修正
-
-- 修正中心差分的交接章節引用為 §6.2–6.4。
-- 階段 A 的測試命令改為遇錯停止；第 5 章也檢查 Python 無法啟動的情形，避免誤讀殘留的結束碼。
-- 補上開啟 PowerShell、辨識根目錄、Git／Python 官方安裝入口及 `py -3` 的替代用法。
-- 說明 DC 測資已在腳本內、實際成功輸出與手算表不同；C 對照改為選讀，閱讀節錄及預期輸出不提供命令複製按鈕。
-- 在算例中解釋單位、符號、中心差分的兩個取樣間隔；區分校正 generation、現有內部快照與提案中的跨寄存器結果協定。
-
-二次審查重新通過 17 項網站公式測試與 JS 語法檢查，並以獨立臨時測試資料驗證兩組 PowerShell 迴圈在「全部成功／第一支失敗／啟動程式不存在」的行為，共 6 種情境。這些命令流程檢查沒有執行 ASR5K 韌體測試。
+變更紀錄見 [CHANGELOG.md](CHANGELOG.md)。
