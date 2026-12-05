@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sineMetrics, threePoint, mergedRms } from '../docs/math.js';
+import { sineMetrics, threePoint, mergedRms, windowMetrics, centeredLoadCurrent } from '../docs/math.js';
 
 function close(actual, expected, tolerance = 1e-10) {
   assert.equal(typeof actual, 'number');
@@ -133,4 +133,43 @@ test('mergedRms rejects negative or nonfinite RMS and nonpositive or fractional 
   for (const n of [0, -1, 0.5, NaN, Infinity, '1', null]) {
     assert.throws(() => mergedRms([{ rms: 2, n }]), RangeError);
   }
+});
+
+test('windowMetrics reproduces the chapter 1 DC walkthrough', () => {
+  const r = windowMetrics(Array(8).fill(2), Array(8).fill(1));
+  close(r.vavg, 2);
+  close(r.vrms, 2);
+  close(r.irms, 1);
+  close(r.p, 2);
+  close(r.s, 2);
+  close(r.pf, 1);
+});
+
+test('windowMetrics keeps signed power and total RMS of mixed samples', () => {
+  const r = windowMetrics([1, -1, 1, -1], [-2, 2, -2, 2]);
+  close(r.vavg, 0);
+  close(r.vrms, 1);
+  close(r.irms, 2);
+  close(r.p, -2);
+  close(r.pf, -1);
+  assert.equal(windowMetrics([0, 0], [1, 1]).pf, null);
+});
+
+test('windowMetrics rejects unpaired or empty windows', () => {
+  assert.throws(() => windowMetrics([], []), RangeError);
+  assert.throws(() => windowMetrics([1, 2], [1]), RangeError);
+  assert.throws(() => windowMetrics([1, NaN], [1, 1]), RangeError);
+});
+
+test('centeredLoadCurrent reproduces the chapter 3 worked example', () => {
+  const r = centeredLoadCurrent({ vPrev2: 9.99, vPrev1: 10, vNow: 10.01, fs: 100000, g: 0.001, c: 1e-6, iShunt: 0.111 });
+  close(r.slope, 1000, 1e-9);
+  close(r.iResistive, 0.01);
+  close(r.iCapacitive, 0.001, 1e-9);
+  close(r.iLoad, 0.1, 1e-9);
+  close(r.power, 1, 1e-9);
+});
+
+test('centeredLoadCurrent rejects a non-positive sample rate', () => {
+  assert.throws(() => centeredLoadCurrent({ vPrev2: 0, vPrev1: 0, vNow: 0, fs: 0, g: 0, c: 0, iShunt: 0 }), RangeError);
 });

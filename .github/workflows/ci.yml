@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: 語法、版本標記與公式測試
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: JS 語法檢查
+        run: npm run check:syntax
+      - name: 快取版本標記是否最新
+        run: npm run check:version
+      - name: 公式與練習題測試
+        run: npm test
+
+  browser:
+    name: 瀏覽器冒煙測試
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 安裝 Chromium
+        run: npx playwright install --with-deps chromium
+      - name: 逐章操作網站
+        run: npm run test:browser

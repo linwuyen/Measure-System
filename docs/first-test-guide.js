@@ -5,7 +5,7 @@ export function firstTestPreparation({code,link,base,compilerSetup=''}) {
 <p><b>編譯器</b>把 C 原始碼轉成電腦能執行的程式；<b>Host 測試</b>就是在你這台開發電腦上執行測試，不會因此把程式燒進設備。</p>
 <div class="formula">Python 腳本 → C 編譯器 → 測試程式 + 實際量測核心 → 檢查結果</div>
 ${compilerSetup}
-<p><b>取得韌體資料夾後</b>，先在韌體根目錄做以下檢查。若尚未下載，先回到「取得韌體」完成準備；這些命令只查路徑與工具，不會執行韌體測試。</p>
+<p><b>取得韌體資料夾後</b>，先在韌體根目錄做以下檢查。若尚未下載，先回到第一章 <a href="#start/取得韌體先留住版本身份">「取得韌體」</a> 完成準備；這些命令只查路徑與工具，不會執行韌體測試。</p>
 ${code('Get-Location\nTest-Path .\\tests\\measurement_core_test.py\nTest-Path .\\ASR5K_F28384D_CPU1\\Measurement_module\\measurement_core.c\nGet-Command python,py,gcc,clang,cc -ErrorAction SilentlyContinue | Select-Object Name,Source\n$env:CC')}
 <div class="result-note"><b>檔案檢查：</b>兩個 <code>Test-Path</code> 都應是 <code>True</code>。若為 <code>False</code>，先看目前位置是否為 <code>ASR5K_v2_28384</code> 的根目錄，再確認這個版本是否有該檔案。不要在網站專案的 <code>docs</code> 資料夾執行韌體測試。</div>
 <p>腳本依序用 Python 的 <code>shutil.which</code> 尋找 <b>環境變數 CC 指定的程式 → gcc → clang → cc</b>，選第一個找得到的。<code>$env:CC</code> 沒有輸出可以是正常情況；此時就往下找。<code>Get-Command</code> 是初步檢查，腳本最後仍以 <code>shutil.which</code> 的結果為準。</p>
@@ -17,7 +17,7 @@ ${code('Get-Location\nTest-Path .\\tests\\measurement_core_test.py\nTest-Path .\
 <tr><td>C 測試程式出現 <code>assertion failed</code> 等斷言訊息</td><td>程式已進入檢查，某個「實際值應符合預期」的條件不成立。記下檔名、行號、條件和當前 SHA，再追輸入、係數與結果。</td></tr>
 <tr><td>Python 顯示 <code>CalledProcessError</code></td><td>代表它啟動的編譯器或測試程式以非零碼結束。這一行本身不能判斷是哪種失敗；往上找第一個編譯錯誤或 C 斷言訊息。</td></tr>
 </tbody></table></div>
-<p>來源：${link(base+'tests/measurement_core_test.py#L231-L248','編譯器搜尋、編譯與執行流程')}。完成這些準備後，再照「跑第一個最小測試」執行並記錄結果。</p></section>`;
+<p>來源：${link(base+'tests/measurement_core_test.py#L231-L248','編譯器搜尋、編譯與執行流程')}。完成這些準備後，回到第一章 <a href="#start/跑第一個最小測試">「跑第一個最小測試」</a> 執行並記錄結果。</p></section>`;
 }
 
 export function dcWalkthrough({code,link,base}) {
