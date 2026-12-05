@@ -10,5 +10,8 @@
     "stamp": "node scripts/stamp-version.mjs",
     "verify": "npm run check:syntax && npm run check:version && npm test",
     "preview": "python -m http.server 4173 --bind 127.0.0.1 --directory docs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
   }
 }
