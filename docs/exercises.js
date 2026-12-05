@@ -1,6 +1,6 @@
 // 各章練習題。純資料與判分函式，不碰 DOM，可在 Node 直接測試。
 // 計算題的標準答案由 math.js 算出；tests/exercises.test.mjs 另用手算值獨立核對。
-import { sineMetrics, threePoint, mergedRms, windowMetrics, centeredLoadCurrent } from './math.js?v=3bbca0cd3c';
+import { sineMetrics, threePoint, mergedRms, windowMetrics, centeredLoadCurrent } from './math.js?v=258a1d034c';
 
 const calPoints = { rNeg: -10000, r0: 0, rPos: 10000, yNeg: -100, y0: 0, yPos: 102 };
 const dc = (n, value) => Array(n).fill(value);

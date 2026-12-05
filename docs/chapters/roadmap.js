@@ -1,7 +1,7 @@
 // 第六章：開發順序與驗收。
-import { ref, code, head, tag, bottom, check } from '../lib/ui.js?v=3bbca0cd3c';
-import { practice } from '../lib/practice.js?v=3bbca0cd3c';
-import { phaseACriteria } from '../measurement-examples.js?v=3bbca0cd3c';
+import { ref, code, head, tag, bottom, check } from '../lib/ui.js?v=258a1d034c';
+import { practice } from '../lib/practice.js?v=258a1d034c';
+import { phaseACriteria } from '../measurement-examples.js?v=258a1d034c';
 
 export function render(){return head('06','一次只完成一個可驗證的小步驟。','真正的開發順序，是先讓資料與公式站得住腳，再接排程、介面與硬體。這是根據交接整理的建議路線，並非完成進度表。',tag('建議開發順序','proposal')+tag('完成狀態須由新證據決定','verify'))+`
 <div class="milestones">${[['A','係數身份'],['B','逐筆校正'],['C','功率統計'],['D','連續吞吐'],['E','一致發布'],['F','目標建置'],['G','板上精度']].map(([a,b])=>`<div class="milestone"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
