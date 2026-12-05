@@ -1,6 +1,7 @@
 // 第二章：從 ADC 到發布的資料流。
-import { cpu, esc, link, ref, head, tag, bottom } from '../lib/ui.js?v=3bbca0cd3c';
-import { practice } from '../lib/practice.js?v=3bbca0cd3c';
+import { cpu, esc, link, ref, head, tag, bottom } from '../lib/ui.js?v=c50f442100';
+import * as ring from '../viz/ring-buffer.js?v=c50f442100';
+import { practice } from '../lib/practice.js?v=c50f442100';
 
 const stages=[
  {name:'ADC 取樣',en:'01 / ACQUISITION',short:'把電壓變數字',body:'ADC 像一台定時拍照的相機，把類比電壓變成整數。384 的來源是 LTC2353。這時的 raw count 只是數位刻度，還沒有保證是我們想要的伏特或安培。',read:'SPIC_module/meas_dds_module.c',note:'先確認通道、極性、ADC 格式和取樣設定；不能直接把 count 當 V。'},
@@ -12,6 +13,7 @@ const stages=[
 export function render(){return head('02','跟著一筆資料，走完整條路。','把它想成一條生產線：取樣、搬運、轉換、統計、發布。每一站都要交付完整而且身份清楚的資料。',tag('384 基準版本現況')+tag('點選各站探索','demo'))+`
 <div class="pipeline" role="group" aria-label="資料流程站點">${stages.map((s,i)=>`<button class="pipeline-button ${i===0?'active':''}" data-stage="${i}" aria-pressed="${i===0}"><small>0${i+1}</small><strong>${s.name}</strong><small>${s.short}</small></button>`).join('')}</div>
 <div class="pipeline-detail" id="pipeline-detail" aria-live="polite"></div>
+${ring.render()}
 <div class="section-heading">
 <h2>讀碼時，照這個順序走</h2>
 <p>先追資料，再追公式。</p></div>
@@ -55,6 +57,7 @@ function updateStage(main, i) {
 }
 
 export function bind(main) {
+  ring.bind(main.querySelector('[data-viz="ring"]'));
   updateStage(main, 0);
   main.querySelectorAll('[data-stage]').forEach((b) => b.addEventListener('click', () => updateStage(main, Number(b.dataset.stage))));
 }

@@ -1,7 +1,8 @@
 // 第四章：互動功率實驗室。
-import { base, cpu, link, ref, head, tag, bottom, waveSvg } from '../lib/ui.js?v=3bbca0cd3c';
-import { practice } from '../lib/practice.js?v=3bbca0cd3c';
-import { sineMetrics, mergedRms } from '../math.js?v=3bbca0cd3c';
+import { base, cpu, link, ref, head, tag, bottom, waveSvg } from '../lib/ui.js?v=c50f442100';
+import * as pcurve from '../viz/power-curve.js?v=c50f442100';
+import { practice } from '../lib/practice.js?v=c50f442100';
+import { sineMetrics, mergedRms } from '../math.js?v=c50f442100';
 
 export function render(){return head('04','拖動波形，讓公式變直覺。','先用理想正弦波理解 RMS、功率與相位。這是一個教學實驗室，所有數字都由你的設定計算，不會讀取或控制任何設備。',tag('整週期理想正弦波','demo')+tag('非板上實測','demo'))+`
 <div class="sim-layout">
@@ -24,6 +25,7 @@ export function render(){return head('04','拖動波形，讓公式變直覺。'
 <div class="metric"><label>有功功率 · P</label><strong><span id="m-p">100.00</span><small>W</small></strong></div>
 <div class="metric"><label>功率因數 · PF</label><strong><span id="m-pf">1.000</span></strong></div></div>
 <div class="lab-explanation" id="lab-explanation" role="status"></div>
+${pcurve.render()}
 <div class="section-heading">
 <h2>先記住這些指標</h2></div>
 <div class="table-wrap">
@@ -72,12 +74,13 @@ function explain(m, phase) {
   return '相位差讓有功功率下降。RMS 保持相同，但 P 與 PF 改變；PF 不是設備效率。';
 }
 
-function updatePower(main) {
+function updatePower(main, curve) {
   const $ = (s) => main.querySelector(s);
   const v = Number($('#vpeak').value);
   const i = Number($('#ipeak').value);
   const phase = Number($('#phase').value);
   const m = sineMetrics(v, i, phase);
+  curve?.update(v, i, phase);
   $('#vpeak-out').textContent = `${v} V`;
   $('#ipeak-out').textContent = `${i.toFixed(1)} A`;
   $('#phase-out').textContent = `${phase}°`;
@@ -92,10 +95,11 @@ function updatePower(main) {
 }
 
 export function bind(main) {
-  updatePower(main);
-  ['#vpeak', '#ipeak', '#phase'].forEach((s) => main.querySelector(s).addEventListener('input', () => updatePower(main)));
+  const curve = pcurve.bind(main.querySelector('[data-viz="pcurve"]'));
+  updatePower(main, curve);
+  ['#vpeak', '#ipeak', '#phase'].forEach((s) => main.querySelector(s).addEventListener('input', () => updatePower(main, curve)));
   main.querySelectorAll('[data-phase]').forEach((b) => b.addEventListener('click', () => {
     main.querySelector('#phase').value = b.dataset.phase;
-    updatePower(main);
+    updatePower(main, curve);
   }));
 }

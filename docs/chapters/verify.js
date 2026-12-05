@@ -1,6 +1,7 @@
 // 第五章：驗證層次、測試命令與故障排查。
-import { base, ref, code, head, tag, bottom } from '../lib/ui.js?v=3bbca0cd3c';
-import { practice } from '../lib/practice.js?v=3bbca0cd3c';
+import { base, ref, code, head, tag, bottom } from '../lib/ui.js?v=c50f442100';
+import * as evidence from '../viz/evidence.js?v=c50f442100';
+import { practice } from '../lib/practice.js?v=c50f442100';
 
 const diagnostics={
  environment:{title:'先排除工具與路徑問題',body:'先依 <a href="#setup">附錄：準備工具</a> 檢查測試與 C 原始碼路徑。這支 core 測試依 CC → gcc → clang → cc 搜尋，需要支援 GCC 風格 C99 旗標的編譯器；只有 Python 或 CCS 還不夠。CalledProcessError 是子程式失敗的摘要，往上找第一個編譯錯誤或斷言訊息，保存完整命令與輸出。',evidence:'環境版本、工作目錄、原始錯誤、exit code。'},
@@ -19,6 +20,7 @@ export function render(){return head('05','讓每一個 PASS，都有清楚範�
 <tr><td><b>2 · C28 建置</b><br>產生目標晶片程式</td><td>指定工具鏈下編譯與連結完成</td><td>100 kHz 下不漏樣</td></tr>
 <tr><td><b>3 · 板上 timing</b><br>量執行時間與服務間隔</td><td>實測負載下跟得上取樣</td><td>V / A / W 達到精度要求</td></tr>
 <tr><td><b>4 · 校正與精度</b><br>和獨立參考比較</td><td>指定檔位、頻率、負載的誤差</td><td>未測條件下也必然成立</td></tr></tbody></table></div>
+${evidence.render()}
 <div class="panel">
 <h2>第一輪：交接列出的既有 host tests</h2>
 <p>先逐支閱讀腳本，確認依賴，再執行。這個小迴圈會在第一個啟動失敗或非零結束碼停止，避免前面失敗卻被後面成功掩蓋。</p>${code(`$measurementTests = @(
@@ -64,6 +66,7 @@ function updateDiagnostic(main) {
 }
 
 export function bind(main) {
+  evidence.bind(main.querySelector('[data-viz="evidence"]'));
   updateDiagnostic(main);
   main.querySelector('#diagnostic').addEventListener('change', () => updateDiagnostic(main));
 }

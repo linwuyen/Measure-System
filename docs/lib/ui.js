@@ -1,6 +1,6 @@
 // 各章共用的 HTML 片段。內容是靜態教材；使用者輸入一律經過 esc()。
-import { chapters } from './chapters.js?v=3bbca0cd3c';
-import { completed, checklistState } from './state.js?v=3bbca0cd3c';
+import { chapters } from './chapters.js?v=c50f442100';
+import { completed, checklistState } from './state.js?v=c50f442100';
 
 export { chapters };
 
@@ -44,7 +44,7 @@ export function waveSvg(phase = 35, hero = false) {
   let grid = '';
   for (let x = pad; x < w; x += 55) grid += `<line x1="${x}" y1="15" x2="${x}" y2="215"/>`;
   for (let y = 25; y < h; y += 45) grid += `<line x1="${pad}" y1="${y}" x2="${w - pad}" y2="${y}"/>`;
-  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="電壓與電流的正弦波示意，電流相位落後電壓 ${phase} 度。兩條線分別正規化，振幅不能直接比較單位。"><g stroke="#476357" stroke-width=".6" opacity=".55">${grid}</g><line x1="${pad}" y1="${mid}" x2="${w - pad}" y2="${mid}" stroke="#708676" stroke-width=".7" stroke-dasharray="4 6"/><path id="voltage-path" d="${make(0, amp)}" stroke="#c6e398" stroke-width="3" fill="none"/><path id="current-path" d="${make(phase, hero ? amp * .65 : amp * .7)}" stroke="#e7b67a" stroke-width="2.5" fill="none"/>${hero ? '<circle cx="300" cy="115" r="4" fill="#c6e398"/>' : ''}<text x="26" y="226" fill="#8ba891" font-size="9">0</text><text x="290" y="226" fill="#8ba891" font-size="9">T</text><text x="565" y="226" fill="#8ba891" font-size="9">2T</text></svg>`;
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="電壓與電流的正弦波示意，電流相位落後電壓 ${phase} 度。兩條線分別正規化，振幅不能直接比較單位。"><g stroke="#476357" stroke-width=".6" opacity=".55">${grid}</g><line x1="${pad}" y1="${mid}" x2="${w - pad}" y2="${mid}" stroke="#708676" stroke-width=".7" stroke-dasharray="4 6"/><path id="voltage-path" d="${make(0, amp)}" stroke="#4a9fe0" stroke-width="3" fill="none"/><path id="current-path" d="${make(phase, hero ? amp * .65 : amp * .7)}" stroke="#dd8536" stroke-width="2.5" fill="none"/>${hero ? '<circle cx="300" cy="115" r="4" fill="#4a9fe0"/>' : ''}<text x="26" y="226" fill="#8ba891" font-size="9">0</text><text x="290" y="226" fill="#8ba891" font-size="9">T</text><text x="565" y="226" fill="#8ba891" font-size="9">2T</text></svg>`;
 }
 
 let toastTimer;

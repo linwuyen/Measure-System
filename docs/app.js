@@ -1,18 +1,18 @@
 // 路由、導覽與全域互動。各章內容與章內互動在 chapters/*.js。
-import { chapters, lessonIds, chapterTitle } from './lib/chapters.js?v=3bbca0cd3c';
-import { completed, checklistState, persistProgress, persistChecklist, resetAll } from './lib/state.js?v=3bbca0cd3c';
-import { completeLabel, toast } from './lib/ui.js?v=3bbca0cd3c';
-import { bindPractice } from './lib/practice.js?v=3bbca0cd3c';
-import { parseHash, addSectionAnchors, scrollToSection } from './lib/anchors.js?v=3bbca0cd3c';
-import * as overview from './chapters/overview.js?v=3bbca0cd3c';
-import * as start from './chapters/start.js?v=3bbca0cd3c';
-import * as signal from './chapters/signal.js?v=3bbca0cd3c';
-import * as calibration from './chapters/calibration.js?v=3bbca0cd3c';
-import * as power from './chapters/power.js?v=3bbca0cd3c';
-import * as verify from './chapters/verify.js?v=3bbca0cd3c';
-import * as roadmap from './chapters/roadmap.js?v=3bbca0cd3c';
-import * as setup from './chapters/setup.js?v=3bbca0cd3c';
-import * as sources from './chapters/sources.js?v=3bbca0cd3c';
+import { chapters, lessonIds, chapterTitle } from './lib/chapters.js?v=c50f442100';
+import { completed, checklistState, persistProgress, persistChecklist, resetAll } from './lib/state.js?v=c50f442100';
+import { completeLabel, toast } from './lib/ui.js?v=c50f442100';
+import { bindPractice } from './lib/practice.js?v=c50f442100';
+import { parseHash, addSectionAnchors, scrollToSection } from './lib/anchors.js?v=c50f442100';
+import * as overview from './chapters/overview.js?v=c50f442100';
+import * as start from './chapters/start.js?v=c50f442100';
+import * as signal from './chapters/signal.js?v=c50f442100';
+import * as calibration from './chapters/calibration.js?v=c50f442100';
+import * as power from './chapters/power.js?v=c50f442100';
+import * as verify from './chapters/verify.js?v=c50f442100';
+import * as roadmap from './chapters/roadmap.js?v=c50f442100';
+import * as setup from './chapters/setup.js?v=c50f442100';
+import * as sources from './chapters/sources.js?v=c50f442100';
 
 const pages = { overview, start, signal, calibration, power, verify, roadmap, setup, sources };
 const main = document.querySelector('#main');

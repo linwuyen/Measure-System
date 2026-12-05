@@ -1,7 +1,7 @@
 // 章末「動手練習」：計算題即時判分，選擇題附說明。答對紀錄只存在目前瀏覽器。
-import { exercises, checkAnswer } from '../exercises.js?v=3bbca0cd3c';
-import { solvedExercises, persistExercises } from './state.js?v=3bbca0cd3c';
-import { esc } from './ui.js?v=3bbca0cd3c';
+import { exercises, checkAnswer } from '../exercises.js?v=c50f442100';
+import { solvedExercises, persistExercises } from './state.js?v=c50f442100';
+import { esc } from './ui.js?v=c50f442100';
 
 const decimals = (tolerance) => (tolerance >= 0.05 ? 1 : tolerance >= 0.005 ? 2 : 3);
 const formatAnswer = (ex) => `${ex.answer.toFixed(decimals(ex.tolerance)).replace('-', '−')}${ex.unit ? ' ' + ex.unit : ''}`;
